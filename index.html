@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+                <i class="fa-solid fa-wallet"></i>
+                Expense Tracker
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <button id="themeToggle" class="btn btn-outline-dark rounded-circle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- ================= DASHBOARD ================= -->
+    <div class="container py-5">
+        <!-- Balance -->
+        <div class="balance-card mb-5">
+            <small class="text-white">
+                Current Balance
+            </small>
+            <h1 id="balance">
+                ₹0
+            </h1>
+        </div>
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="summary-card income">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    <h6>Total Income</h6>
+                    <h3 id="income">
+                        ₹0
+                    </h3>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="summary-card expense">
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+                    <h6>Total Expense</h6>
+                    <h3 id="expense">
+                        ₹0
+                    </h3>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="summary-card savings">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                    <h6>Savings</h6>
+                    <h3 id="savings">
+                        ₹0
+                    </h3>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="summary-card budget">
+    <i class="fa-solid fa-chart-line"></i>
+    <h6>Monthly Budget</h6>
+    <h3 id="budgetUsed">0%</h3>
+    <div class="progress mt-3">
+        <div class="progress-bar" id="budgetBar" style="width:0%"></div>
+    </div>
+</div>
+            </div>
+        </div>
+        <!-- ================= MAIN GRID ================= -->
+        <div class="row">
+            <!-- LEFT SIDE -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 rounded-4 p-4">
+                    <h4 class="mb-4">
+                        <i class="fa-solid fa-circle-plus text-primary"></i>
+                        Add Transaction
+                    </h4>
+                    <form id="transactionForm">
+                        <div class="mb-3">
+                            <label>Description</label>
+                            <input
+                                type="text"
+                                id="description"
+                                class="form-control"
+                                placeholder="Enter description">
+                        </div>
+                        <div class="mb-3">
+                            <label>Amount</label>
+                            <input
+                                type="number"
+                                id="amount"
+                                class="form-control"
+                                placeholder="₹0">
+                        </div>
+                        <div class="mb-3">
+                            <label>Date</label>
+                            <input
+                                type="date"
+                                id="date"
+                                class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label>Category</label>
+                            <select
+                                id="category"
+                                class="form-select">
+                                <option>Food </option>
+                                <option>Travel </option>
+                                <option>Shopping </option>
+                                <option>Bills </option>
+                                <option>Salary </option>
+                                <option>Health </option>
+                                <option>Entertainment </option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label>Type</label>
+                            <select
+                                id="type"
+                                class="form-select">
+                                <option value="income">
+                                    Income
+                                </option>
+                                <option value="expense">
+                                    Expense
+                                </option>
+                            </select>
+                        </div>
+                        <button
+                            class="btn btn-primary w-100 py-3">
+                            Add Transaction
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <!-- RIGHT SIDE -->
+            <div class="col-lg-8">
+                <!-- Search & Filter -->
+                <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <input
+                                type="text"
+                                id="search"
+                                class="form-control"
+                                placeholder=" Search transaction">
+                        </div>
+                        <div class="col-md-3">
+                            <select
+                                id="filterCategory"
+                                class="form-select">
+                                <option value="all">All Categories</option>
+                                <option>Food </option>
+                                <option>Travel </option>
+                                <option>Shopping </option>
+                                <option>Bills </option>
+                                <option>Salary </option>
+                                <option>Health </option>
+                                <option>Entertainment </option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select
+                                id="filterType"
+                                class="form-select">
+                                <option value="all">All</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select
+                                id="sort"
+                                class="form-select">
+                                <option value="latest">Newest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="high">Highest</option>
+                                <option value="low">Lowest</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Transaction History -->
+                <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4>
+                            <i class="fa-solid fa-clock-rotate-left text-primary"></i>
+                            Recent Transactions
+                        </h4>
+                        <button
+                            class="btn btn-danger btn-sm"
+                            id="clearAll">
+                            Clear All
+                        </button>
+                    </div>
+                    <div id="transactionList">
+                        <!-- JavaScript will create cards here -->
+                    </div>
+                </div>
+                <!-- Charts -->
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm border-0 rounded-4 p-4">
+                            <h5 class="mb-3">
+                                Monthly Expenses
+                            </h5>
+                            <canvas
+                                id="monthlyChart">
+                            </canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm border-0 rounded-4 p-4">
+                            <h5 class="mb-3">
+                                Income vs expense
+                            </h5>
+                            <canvas
+                                id="pieChart">
+                            </canvas>
+                            <div class="card shadow-sm border-0 rounded-4 p-4 mt-4">
+    <h4 class="mb-4">
+        <i class="fa-solid fa-bullseye text-success"></i>
+        Monthly Summary
+    </h4>
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <h6>Total Transactions</h6>
+            <h3 id="totalTransactions">0</h3>
+        </div>
+        <div class="col-md-4 text-center">
+            <h6>Highest Expense</h6>
+            <h3 id="highestExpense">₹0</h3>
+        </div>
+        <div class="col-md-4 text-center">
+            <h6>Average Expense</h6>
+            <h3 id="averageExpense">₹0</h3>
+        </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Categories -->
+                <div class="card shadow-sm border-0 rounded-4 p-4">
+                    <h4 class="mb-4">
+                        <i class="fa-solid fa-chart-pie text-warning"></i>
+                        Top Spending Categories
+                    </h4>
+                    <div id="topCategories">
+                        <div class="category-item">
+                            Food
+                        </div>
+                        <div class="category-item">
+                             Travel
+                        </div>
+                        <div class="category-item">
+                             Shopping
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
